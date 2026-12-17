@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Treino ninja 8 semanas</title>
+<meta name="claude:search" content="Ficha de treino de 8 semanas em casa: força com barra e halteres, parada de mão, saltos e aterrissagem, rolamento, quadrupedia e corrida run/walk até 5 km. Cada dia mostra a ativação leve da manhã e o treino principal das 18h. Escolha a semana e toque no dia para ver só os exercícios daquele treino, com séries, links para os níveis de cada progressão e vídeos de execução no YouTube. Visual de ficha de academia, títulos condensados, vermelho e preto.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121317);--ink:light-dark(#111216,#f1f1ee);--mute:light-dark(#5a5d66,#a7aab3);--line:light-dark(#e3e3e6,#2b2d34);--card:light-dark(#f3f3f4,#1b1d22);--red:#e0301e;--redsoft:light-dark(#fde8e5,#3a1713)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Impact,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(40px,7vw,64px);font-weight:800}
+h2{font-size:clamp(32px,5vw,44px);font-weight:800}
+h3{font-size:22px;font-weight:700}
+a{color:inherit}
+.band{padding-block:clamp(24px,4vw,52px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1000px;margin:0 auto}
+nav.top{position:sticky;top:0;z-index:5;background:var(--ink);color:var(--bg);display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px)}
+nav.top a{flex:none;text-decoration:none;font:600 15px Barlow,sans-serif;padding:10px 12px;border-radius:6px}
+nav.top a:hover,nav.top a:focus-visible{background:var(--red);color:#fff;outline:none}
+.hero{background:var(--red);color:#fff}
+.hero p{margin:8px 0 0;max-width:60ch;font-size:17px}
+.weeks{display:flex;flex-wrap:wrap;gap:6px;margin-top:20px}
+.weeks button{font:700 17px "Barlow Condensed",sans-serif;min-width:52px;min-height:44px;border:2px solid #fff;background:transparent;color:#fff;border-radius:6px;cursor:pointer;padding:0 10px}
+.weeks button[aria-pressed=true]{background:#fff;color:var(--red)}
+.weeks button:focus-visible{outline:3px solid #111;outline-offset:2px}
+.wk-note{margin-top:12px;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-top:22px}
+.day{display:block;text-decoration:none;background:#fff;color:#111216;border-radius:8px;padding:12px 14px;min-height:96px;position:relative}
+.day b{display:block;font:800 28px "Barlow Condensed",sans-serif}
+.day span{font-weight:600;font-size:15px;line-height:1.25;display:block}
+.day.rest{background:#111216;color:#fff}
+.day.today{outline:4px solid #111216;outline-offset:2px}
+.day.today::after{content:"hoje";position:absolute;top:10px;right:12px;font:700 13px Barlow;background:#111216;color:#fff;border-radius:4px;padding:1px 6px}
+.day.rest.today::after{background:#fff;color:#111216}
+section.dia{border-top:1px solid var(--line)}
+.tag{display:inline-block;background:var(--red);color:#fff;font:800 22px "Barlow Condensed",sans-serif;padding:2px 12px;border-radius:4px;margin-bottom:8px}
+.sub{color:var(--mute);margin:6px 0 0}
+ol.ex{list-style:none;padding:0;margin:18px 0 0;counter-reset:e}
+ol.ex li{counter-increment:e;display:grid;grid-template-columns:36px minmax(0,1fr);gap:4px 12px;padding:14px 0;border-bottom:1px solid var(--line)}
+ol.ex li::before{content:counter(e);font:800 24px "Barlow Condensed",sans-serif;color:var(--red);grid-row:span 4}
+.up{display:flex;flex-direction:column;gap:8px;margin-top:6px;padding:10px 12px;border-radius:6px;background:var(--card);font-size:15px}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.btns button{min-height:44px;padding:0 14px;border-radius:6px;border:0;background:var(--red);color:#fff;font:600 15px Barlow,sans-serif;cursor:pointer}
+.btns button.alt{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btns button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:8px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;z-index:9}
+#toast.on{opacity:1}
+.n{font-weight:600;font-size:18px}
+.d{font:700 21px "Barlow Condensed",sans-serif}
+.o{color:var(--mute);font-size:15px}
+.n a{color:var(--red);text-underline-offset:3px}
+.alert{background:var(--redsoft);border-radius:8px;padding:12px 14px;margin-top:16px;font-weight:500}
+.part{margin-top:22px;border-radius:8px;padding:16px}
+.part h3{font-size:24px}
+.am{background:var(--card)}
+.pm{border:3px solid var(--red)}
+.part .o{margin:6px 0 0}
+ol.mini{list-style:none;padding:0;margin:10px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:6px 18px}
+ol.mini li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:6px 0;font-size:15px}
+ol.mini b{white-space:nowrap}
+.am ol.ex{margin-top:10px}.am ol.ex li{padding:9px 0}.am .d{font-size:18px}.am ol.ex li::before{font-size:20px}
+ol.mini small{display:block;color:var(--mute,#777);font-size:13px;margin-top:2px}
+.day small{display:block;margin-top:6px;font-size:13px;opacity:.75;font-weight:600}
+.n a.yt,.mini a.yt,.pcard a.yt{color:inherit;text-decoration:underline dotted var(--red);text-underline-offset:4px}
+a.yt:hover,a.yt:focus-visible{color:var(--red);text-decoration-style:solid}
+.back{display:inline-block;margin-top:14px;font-weight:600;color:var(--mute);text-decoration:none;padding:8px 0}
+.prog{background:var(--card)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:16px;margin-top:20px}
+.pcard{background:var(--bg);border-radius:8px;padding:16px}
+.pcard ol{margin:10px 0 0;padding-left:0;list-style:none}
+.pcard li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:2px 10px;padding:8px 0;border-top:1px solid var(--line)}
+.pcard li b{font:800 20px "Barlow Condensed",sans-serif;color:var(--red);grid-row:span 2}
+.pcard li small{color:var(--mute);font-size:14px}
+.pcard p{margin:10px 0 0;font-size:15px;color:var(--mute)}
+.lvl{display:flex;align-items:center;gap:8px;margin-top:8px;font-weight:600}
+.lvl button{width:44px;height:44px;border-radius:6px;border:2px solid var(--red);background:transparent;color:var(--ink);font:700 22px Barlow,sans-serif;cursor:pointer}
+.lvl button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.pcard li.me{background:var(--redsoft);border-radius:6px;padding-inline:6px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;margin-top:16px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:700 17px "Barlow Condensed",sans-serif}
+tr.cur td{background:var(--redsoft);font-weight:600}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px;margin-top:8px}
+.stop{border-left:4px solid var(--red);padding-left:12px}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Treino"><meta name="theme-color" content="#e0301e">
+</head>
+<body>
+<nav class="top" aria-label="Seções">
+<a href="#inicio">Semana</a><a href="#seg">Seg</a><a href="#ter">Ter</a><a href="#qua">Qua</a><a href="#qui">Qui</a><a href="#sex">Sex</a><a href="#sab">Sáb</a><a href="#dom">Dom</a><a href="#aquecimento">Aquecimento</a><a href="#progressoes">Níveis</a><a href="#corrida">Corrida</a><a href="#teste">Teste</a><a href="#regras">Regras</a>
+</nav>
+
+<header class="hero band" id="inicio">
+<div class="wrap">
+<h1>Treino ninja · 8 semanas</h1>
+<p>Todo dia tem duas partes: <strong>de manhã</strong>, cerca de 30 min ao ar livre (caminhar, mobilidade e leitura) para acordar o corpo; <strong>às 18h</strong>, o treino de verdade, de cerca de 1 hora. Escolha a semana e toque no dia. Os exercícios com ▶ abrem a execução no YouTube.</p>
+<div class="weeks" id="weeks" role="group" aria-label="Semana"></div>
+<div class="wk-note" id="wknote"></div>
+<div class="grid" id="grid"></div>
+</div>
+</header>
+
+<main id="dias"></main>
+
+<section class="band" id="aquecimento" style="border-top:1px solid var(--line)">
+<div class="wrap">
+<span class="tag">Aquecimento</span>
+<h2>Antes de todo treino · 12–15 min</h2>
+<ol class="ex" id="aq"></ol>
+<a class="back" href="#inicio">↑ voltar para a semana</a>
+</div>
+</section>
+
+<section class="band prog" id="progressoes">
+<div class="wrap">
+<h2>Níveis de cada exercício</h2>
+<p class="sub">Tudo que tem ▶ abre um vídeo da execução no YouTube.</p>
+<p class="sub">Os níveis já marcados são provisórios. Depois do teste, ajuste com − e +: o treino de cada dia passa a mostrar o exercício certo sozinho. Comece no nível em que você faz o mínimo da faixa com técnica limpa; na dúvida, um abaixo.</p>
+<div class="pgrid" id="pgrid"></div>
+</div>
+</section>
+
+<section class="band" id="corrida">
+<div class="wrap">
+<span class="tag">Corrida</span>
+<h2>Run/walk até 5 km</h2>
+<p class="sub">Cada treino alterna corrida e caminhada: corre o tempo indicado, anda o tempo indicado e repete. Exemplo da semana 1: corre 1 min, anda 1 min e meio, e faz isso 8 vezes seguidas, 20 min no total. Sempre num ritmo em que dá para falar frases inteiras. Só avance quando completar a semana anterior sem dor no dia seguinte.</p>
+<div class="scroll"><table class="stack" id="runtab"><thead><tr><th>Semana</th><th>Terça</th><th>Sábado</th></tr></thead><tbody></tbody></table></div>
+<p class="o" style="margin-top:12px">Se os 10 min do teste saírem contínuos e fáceis, comece na semana 3 da corrida. Repetir uma semana é normal; os 5 km podem ficar para a semana 9 ou 10.</p>
+<a class="back" href="#inicio">↑ voltar para a semana</a>
+</div>
+</section>
+
+<section class="band prog" id="teste">
+<div class="wrap">
+<span class="tag">Teste</span>
+<h2>Teste físico · antes de começar e na semana 8</h2>
+<p class="sub">Pare na primeira repetição em que a técnica piorar. Anote a dor, de 0 a 10, em cada item. Depois do teste, acerte o seu nível em cada exercício em <a href="#progressoes">Níveis</a> (botões − e +): o treino de cada dia passa a mostrar o exercício certo.</p>
+<div class="cols">
+<div><h3>Dia A · mobilidade, equilíbrio, core, aterrissagem</h3><ol class="ex" id="testA"></ol></div>
+<div><h3>Dia B · força e habilidade</h3><ol class="ex" id="testB"></ol></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="regras">
+<div class="wrap">
+<h2>Regras</h2>
+<div class="cols">
+<div><h3>Carga</h3><ol class="ex" id="carga"></ol></div>
+<div><h3>Deload</h3><ol class="ex" id="deload"></ol></div>
+</div>
+<h3 style="margin-top:28px">Sinais para parar</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Área</th><th>Pare o exercício e volte um nível</th><th>Encerre o treino do dia</th><th>Procure médico ou fisioterapeuta</th></tr></thead><tbody id="stop"></tbody></table></div>
+<p class="alert">Dor ou aperto no peito, desmaio ou quase desmaio, ou palpitação que não passa em repouso: pare tudo e ligue 192 (SAMU).</p>
+<a class="back" href="#inicio">↑ voltar para a semana</a>
+</div>
+</section>
+
+
+
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+{
+const START=new Date(2026,11,21);
+const S=['—','2','3','3','2','3','3–4','4','2'];
+const C=[0,20,25,30,15,35,40,45,20];
+const RUN=[
+['Teste: 10 min no ritmo de conversa (sábado 19/12)',''],
+['Corre 1 min, anda 1,5 min · repete 8 vezes (20 min)','Corre 1 min, anda 1,5 min · repete 8 vezes (20 min)'],
+['Corre 2 min, anda 1,5 min · repete 6 vezes (21 min)','Corre 2 min, anda 1 min · repete 6 vezes (18 min)'],
+['Corre 3 min, anda 1,5 min · repete 5 vezes (22,5 min)','Corre 4 min, anda 1,5 min · repete 4 vezes (22 min)'],
+['Corre 3 min, anda 1,5 min · repete 4 vezes (18 min)','Corre 5 min, anda 2 min · repete 3 vezes (21 min)'],
+['Corre 6 min, anda 1,5 min · repete 3 vezes (22,5 min)','Corre 8 min, anda 1,5 min · repete 3 vezes (28,5 min)'],
+['Corre 10 min, anda 1,5 min · repete 2 vezes (23 min)','Corre 12 min, anda 1,5 min · repete 2 vezes (27 min)'],
+['Corre 15 min, anda 1 min · repete 2 vezes (32 min)','Corre 25 min sem parar'],
+['Corre 30 min sem parar','Corre 5 km sem parar']];
+const INT=['—','Moderada · reentrada depois da pausa','Forte','Forte','Leve · deload','Forte','Muito forte','Muito forte','Leve · reteste'];
+const NOTE=['Esta semana (17–20/12) é só de testes: quinta, Teste A; sexta, Teste B; sábado, corrida de 10 min. Depois acerte os seus níveis. O programa começa na segunda, 21/12.',
+'Semana 1 · reentrada: 2 séries, para aprender os movimentos.',
+'Semana 2 · 3 séries.','Semana 3 · 3 séries.',
+'Semana 4 · deload: 2 séries, deixando 4 repetições sobrando, saltos pela metade.',
+'Semana 5 · 3 séries, pode subir de nível.','Semana 6 · 3 a 4 séries.','Semana 7 · 4 séries.',
+'Semana 8 · leve + reteste. Segunda: Teste A; quarta: Teste B; sábado: 5 km.'];
+const DAYS=[
+{id:'seg',d:'Seg',t:'Força A + saltos',sub:'Puxar e empurrar na vertical, agachamento e saltos com aterrissagem.',ex:w=>[
+['Aquecimento','12–15 min','Com corda','aquecimento'],
+['Aterrissagem e saltos',C[w]+' contatos com o chão','Faça descansado, antes da força. Filme de frente 1 vez por semana.','p-aterrissagem'],
+['Parada de mão','6–8 tentativas de 10–30 s','Dor no punho até 2/10','p-parada'],
+['Barra',S[w]+' séries × {r}','2 min de descanso','p-barra'],
+['Empurrar para cima (pike)',S[w]+' séries × {r}','','p-pike'],
+['Agachamento',S[w]+' séries × {r}','Dor no joelho até 3/10','p-agachamento'],
+['Roda abdominal',S[w]+' séries × {r}','Se a lombar ceder, a série acaba','p-roda'],
+['Volta à calma: respirar devagar e alongar a frente do quadril e o peito','5 min','']]},
+{id:'ter',d:'Ter',t:'Corrida',sub:'Run/walk no ritmo de conversa.',ex:w=>[
+['Aquecimento','8–10 min','Caminhada rápida + os exercícios de tornozelo, joelho e quadril do aquecimento','aquecimento'],
+['Corrida',RUN[w][0],'Alterne sem parar: correndo e andando, sem sentar. Ritmo de conversa: dá para falar frases inteiras','corrida'],
+['Volta à calma: andar devagar até a respiração voltar ao normal','5 min','Logo depois da corrida, antes da panturrilha e da mobilidade'],
+['Panturrilha no degrau: sobe com as 2 pernas, desce devagar com 1','2 × 10 por lado','Desça em 3 s'],
+['90/90 + ficar agachado no fundo + agachamento lateral (cossack)','5 min','Mobilidade de quadril. Cossack: 5 lentos para cada lado'],
+['Parada de mão','5 tentativas','Leve, só para praticar o seu nível','p-parada']]},
+{id:'qua',d:'Qua',t:'Força B + rolamento',sub:'Puxar e empurrar na horizontal, perna unilateral, posterior, rolamento e quadrupedia.',ex:w=>[
+['Aquecimento','12 min','Sem corda','aquecimento'],
+['Rolamento','6–10 repetições','Em colchão ou grama','p-rolamento'],
+['Quadrupedia','3 × 10–15 m','','p-quadrupedia'],
+['Remada com halter de 10 kg, 1 braço, a outra mão apoiada na cadeira',S[w]+' séries × 8–15 por lado','Desça em 3 s e segure 1 s em cima'],
+['Flexão',S[w]+' séries × {r}','Mãos nos halteres poupam o punho','p-flexao'],
+['Perna unilateral',S[w]+' séries × {r} por lado','','p-unilateral'],
+['Posterior',S[w]+' séries × {r}','Mantenha a lombar neutra','p-posterior'],
+['Andar carregando 1 halter numa mão só, como uma mala','3 × 20 m por lado','Tronco reto, sem inclinar para o lado'],
+['Volta à calma: respirar devagar e alongar o que ficou tenso','5 min','']]},
+{id:'qui',d:'Qui',t:'Dia ninja',sub:'Precisão, equilíbrio, quadrupedia, rolamento e rota técnica. Se tiver uma praça com muro baixo ou meio-fio, rende mais lá.',ex:w=>[
+['Aquecimento','15 min','Com corda','aquecimento'],
+['Aterrissagem (revisão)','6–8 contatos','Antes de qualquer salto de precisão','p-aterrissagem'],
+['Precisão',(w===8?25:C[w])+' contatos no total do dia','Precisão antes de distância','p-precisao'],
+['Equilíbrio','8–10 min','','p-equilibrio'],
+['Quadrupedia + rolamento + levantar, em sequência','5–6 passagens','Sem parar entre um e outro'],
+['Pendurado na barra: trocar a pegada e andar de lado pelas mãos','3–4 rodadas','Sem balanço brusco. O vídeo mostra a troca de pegada; andar de lado é ir passando uma mão por vez ao longo da barra'],
+['Vault','4–6 rodadas da rota técnica','Rota técnica: o vault do seu nível + 2–3 movimentos que você já domina, um atrás do outro. Sem cronômetro. Dê nota de 0 a 10 para a qualidade e pare se cair abaixo de 7. Sem obstáculo, faça a rota sem o vault','p-vault'],
+['Volta à calma: respirar devagar e alongar o que ficou tenso','5 min','']]},
+{id:'sex',d:'Sex',t:'Força C + parada de mão',sub:'Dia principal de habilidade. Sem saltos.',ex:w=>[
+['Aquecimento','12 min','Sem corda','aquecimento'],
+['Parada de mão','15 min','','p-parada'],
+['Barra em volume: um nível abaixo do seu, ou o seu nível com 3 s parado no topo','2–3 séries × faixa do nível','Dia de volume, não de máximo. Os níveis estão em Barra, na seção Níveis'],
+['Dips entre 2 cadeiras firmes','2–3 séries × 5–12','Sem cadeiras firmes, faça a flexão do seu nível (a mesma de quarta)'],
+['Ponte de glúteo em 1 perna, com halter no quadril','2–3 × 10–15 por lado',''],
+['Prancha de Copenhagen curta: de lado, joelho de cima apoiado no sofá','2 × 10–20 s por lado','Quadril alto e reto, a perna de baixo solta. Pare se doer a virilha ou o joelho'],
+['Panturrilha em 1 perna, no degrau','2–3 × 10–15 por lado','Desça em 3 s'],
+['L-sit ou elevação pendurado','2–3 séries × {r}','Use os blocos de ioga como paralelas','p-lsit'],
+['Mobilidade longa: agachado no fundo + 90/90 + agachamento lateral (cossack) + deslizar os braços na parede + punho','10 min','Os mesmos movimentos da manhã, com mais tempo em cada']]},
+{id:'sab',d:'Sáb',t:'Corrida',sub:'Run/walk no ritmo de conversa.',ex:w=>[
+['Aquecimento','8–10 min','Caminhada rápida + os exercícios de tornozelo, joelho e quadril do aquecimento','aquecimento'],
+['Corrida',RUN[w][1]||RUN[w][0],'Alterne sem parar: correndo e andando, sem sentar. Ritmo de conversa: dá para falar frases inteiras','corrida'],
+...(w>=5&&w<8?[['Tiros curtos: acelerar aos poucos por ~20 m e voltar andando','4 tiros','A partir da semana 5. Depois da corrida, antes da volta à calma. Até ~80% da sua velocidade máxima, solto, sem forçar']]:[]),
+['Volta à calma: andar devagar até a respiração voltar ao normal','5 min','Logo depois da corrida, antes da panturrilha e da mobilidade'],
+['Panturrilha no degrau: sobe com as 2 pernas, desce devagar com 1','2 × 10 por lado','Desça em 3 s'],
+['90/90 + ficar agachado no fundo + agachamento lateral (cossack)','5 min','Mobilidade de quadril. Cossack: 5 lentos para cada lado']]},
+{id:'dom',d:'Dom',t:'Descanso ativo',rest:1,sub:'Nada de saltos, nada de força.',ex:w=>[
+['Caminhada, de preferência ao ar livre','30–45 min',''],
+['Rotina da manhã, mais lenta','~30 min','Segure mais tempo cada posição. É o dia de soltar o corpo.']]}];
+const W0={qui:['Teste A','Mobilidade, equilíbrio, core e aterrissagem.'],sex:['Teste B','Força e habilidade.'],sab:['Corrida-teste','10 min no ritmo de conversa: anote em que minuto precisou andar.'],dom:['Descanso ativo','Caminhada e a rotina da manhã, mais lenta.']};
+const AQ=[
+['Pular corda leve ou marchar no lugar','2 min','Corda só na segunda e na quinta'],
+['Curl-up + prancha lateral + bird dog','2 rodadas','Os 3 do core McGill. Em cada rodada: curl-up 8 s, prancha lateral 10 s por lado, bird dog 8 s por lado'],
+['Punho: balançar de quatro sobre as mãos + flexão de punho','10 em cada direção + 10','Balanço com os dedos para a frente, para trás e para os lados. Flexão de punho: de quatro, tire a palma do chão deixando só os dedos apoiados, e volte'],
+['Escápula na barra + flexão só de escápula','8 + 8','Braços sempre esticados. Na barra: desce e sobe os ombros. Na flexão: junta e afasta as escápulas'],
+['Ombro: rotação externa deitado de lado, com halter de 1–2 kg','10 por lado','Cotovelo colado na cintura e dobrado a 90°. Gire o antebraço para cima e desça devagar'],
+['90/90 + agachado no fundo segurando um halter no peito','5 por lado + 30 s','Halter de 5–8 kg'],
+['Tornozelo: joelho na parede, vai e volta + panturrilha em 1 perna, devagar + ponta dos pés encostado na parede','10 + 10 por lado + 15','Joelho na parede: pé a um palmo, calcanhar sempre no chão. Panturrilha: sobe em 2 s, segura 1 s, desce em 3 s. Ponta dos pés: costas na parede e calcanhares a um palmo dela; levante a ponta dos pés e desça devagar'],
+['Subir num degrau baixo e descer em 3 s','8 por lado','Joelho alinhado com o pé']];
+const MANHA=[
+['Caminhar ao ar livre','5 min',''],
+['Gato-camelo','6 lentos','De quatro: arredonde as costas para cima e depois afunde, só até onde for confortável'],
+['Bird dog','4 × 8 s por lado','De quatro: estique um braço e a perna oposta e segure, sem girar o quadril'],
+['90/90 trocando de lado','5 por lado','Sentado, as 2 pernas dobradas a 90°. Gire os joelhos de um lado para o outro, mãos no chão'],
+['Punho: círculos com os punhos + balançar de quatro sobre as mãos','10 de cada',''],
+['Ombro: círculos com os braços + deslizar os braços na parede','8 de cada','Círculos: de pé, braços esticados para os lados, círculos pequenos que vão crescendo. Parede: de frente, lateral das mãos e antebraços encostados, cotovelos a 90° na altura do ombro; deslize para cima até esticar e volte devagar'],
+['Tornozelo: joelho na parede, vai e volta','10 por lado','Pé a um palmo da parede, calcanhar sempre no chão'],
+['Ler ao ar livre','15 min','']];
+const P=[
+['p-barra','Barra',[['Pendurado na barra + escápula na barra (descer e subir os ombros)','20–30 s + 8','3 × 30 s e 3 × 10'],['Negativa: subir com ajuda e descer em 5 s','3–5','3 × 5 controladas'],['1–3 barras + 1 negativa no fim','3 × (2 + 2)','3 × 3 limpas'],['Barra pronada estrita','4–8','3 × 8'],['Barra com 2 s parado no topo, ou descendo em 4 s','5–8','3 × 8'],['Barra com halter entre os pés ou mochila com peso','4–8','3 × 8 com 5 kg'],['Barra alta: puxar até o peito encostar na barra','3–6','3 × 5'],['Muscle-up negativo: subir por cima da barra com um salto e descer devagar até pendurar','3–5','3 × 5 descendo em 5 s'],['Muscle-up','1–5','']],'Muscle-up (níveis 8 e 9) só numa barra com espaço em cima dela. Barra de porta não serve: faça na praça.'],
+['p-pike','Empurrar para cima (pike)',[['Pike push-up: quadril alto, mãos no chão','6–12','3 × 12'],['Pike com os pés na cadeira','5–10','3 × 10'],['Parada na parede, descendo a cabeça em 4–5 s até o bloco','3–5','3 × 5'],['Flexão de parada na parede, até blocos empilhados','3–6','3 × 6; aí tire um bloco'],['Flexão de parada completa na parede','3–6','']]],
+['p-flexao','Flexão',[['Flexão com as mãos elevadas (cadeira ou sofá)','10–15','3 × 15'],['Flexão no chão, mãos nos halteres','8–15','3 × 15'],['Flexão descendo em 3 s + 1 s parado embaixo','6–12','3 × 12'],['Flexão com os pés elevados (blocos ou cadeira)','6–12','3 × 12'],['Flexão arqueiro','4–8 por lado','3 × 8'],['Pseudo-planche: mãos na altura da cintura, corpo inclinado para a frente','5–10','']]],
+['p-agachamento','Agachamento',[['Agachar até sentar no banco, descendo em 3 s','10–15','3 × 15, com dor no joelho até 2/10'],['Agachamento goblet (halter de 10 kg no peito)','8–15','3 × 15'],['Goblet descendo em 4 s + 2 s parado embaixo','8–12','3 × 12'],['Goblet 1½: desce, sobe até a metade, desce de novo e sobe','6–10','']],'A profundidade aumenta aos poucos, só até onde a dor no joelho fica em 2/10 ou menos.'],
+['p-unilateral','Perna unilateral',[['Afundo parado','8–12 por lado','3 × 12'],['Búlgaro sem peso (pé de trás na cadeira)','8–12 por lado','3 × 12'],['Búlgaro com 2 halteres de 10 kg','6–12 por lado','3 × 12'],['Pistol até sentar na cadeira, descendo em 3 s','5–8 por lado','3 × 8'],['Pistol até os blocos de ioga','4–8 por lado','']]],
+['p-posterior','Posterior de coxa e glúteo',[['Ponte de glúteo, 2 s parado em cima','12–15','3 × 15'],['Ponte de glúteo em 1 perna','8–15 por lado','3 × 15'],['Terra romeno em 1 perna com halter','8–12 por lado','3 × 12'],['Nórdico: pés presos sob o sofá, descer só até as mãos','3–6','']]],
+['p-roda','Roda abdominal',[['Dead bug lento','6–10 por lado','3 × 10'],['Prancha + hollow','20–30 s','3 × 30 s'],['Roda ajoelhado até a parede','6–10','3 × 10; aí afaste da parede'],['Roda ajoelhado completa','6–10','3 × 10'],['Roda em pé até a parede','3–6','']],'Se a lombar ceder ou arquear, a série acaba ali.'],
+['p-lsit','L-sit e elevação',[['Elevação de joelhos pendurado, sem balançar','8–12','3 × 12'],['L-sit nos blocos com 1 perna esticada (alterna)','10–20 s','3 × 20 s'],['L-sit nos blocos, pernas esticadas','5–15 s','3 × 15 s'],['Elevação de pernas esticadas, pendurado, até 90°','6–10','']]],
+['p-parada','Parada de mão',[['Parada com o peito para a parede','5 × 20–30 s','45 s com o corpo alinhado'],['Parada com o peito para a parede + tirar um pé ou tocar o ombro','5 × 30–45 s','60 s + 5 toques por lado'],['Parada de costas para a parede, tirando os pés','8 × 5–10 s','10 s fora da parede'],['Parada livre, aprendendo antes a sair de lado (cair)','10 tentativas','10 s livre, 3 vezes'],['Parada livre 20–30 s','8 tentativas','30 s'],['Andar de mãos, 5 → 10 passos controlados','6 tentativas','']],'Dor no punho acima de 2/10: use os blocos ou os halteres como pegada, ou volte ao nível 1 ou 2.'],
+['p-aterrissagem','Aterrissagem e saltos',[['Salto baixo no chão: aterrissar e segurar 3 s','','10 aterrissagens silenciosas, joelho alinhado'],['Cair de um degrau de ~30 cm e segurar','','10 limpas, joelho até 2/10'],['Salto para a frente com 2 pés (~1 m) e segurar','','10 limpas'],['Salto de lado com 2 pés (~50 cm) e segurar','','10 limpas para cada lado'],['Cair de ~45 cm e segurar','','10 limpas'],['Aterrissar em 1 pé (pulinho de 30–50 cm)','','8 limpas por perna'],['Salto com ¼ de giro (90°) e segurar','','10 limpas para cada lado'],['Cair de ~60 cm + rolamento na saída','','']],'Aterrissagem antes de altura: só aumente a altura com 10 de 10 limpas.'],
+['p-precisao','Precisão',[['Salto com 2 pés até uma linha a ~80 cm, cravando (parar firme, sem passo)','','8 de 10 cravadas'],['Salto com 2 pés até uma linha a ~1,2 m, cravando','','8 de 10'],['Salto até um alvo pequeno (bloco de ioga deitado) a ~80 cm','','8 de 10'],['Salto até uma superfície estreita e baixa (meio-fio, tábua) a ~80 cm','','8 de 10'],['Salto até uma superfície estreita e baixa a ~1,2 m','','8 de 10'],['Cat hang: saltar até um muro e ficar pendurado nele, mãos no topo e pés na parede','','']],'Precisão antes de distância: só aumente a distância com 8 de 10 cravadas.'],
+['p-rolamento','Rolamento',[['Balançar para trás e para a frente encolhido, queixo no peito','','10 lisos'],['Rolar para trás sobre o ombro','','8 sem a cabeça tocar o chão'],['Rolamento de ombro para a frente, saindo de joelhos','','8 por lado, sem dor no pescoço'],['Rolamento de ombro saindo de pé','','8 por lado'],['Rolamento andando ou depois de um salto baixo','','8 por lado'],['Rolamento depois de cair de 30–45 cm','','']],'Rolamento antes de mortal: o mortal fica fora destas 8 semanas.'],
+['p-quadrupedia','Quadrupedia',[['Urso (bear crawl) para a frente, joelhos a 2 cm do chão','','3 × 15 m sem dor no punho'],['Urso para trás e de lado','','3 × 15 m'],['Caranguejo para a frente e para trás','','3 × 15 m'],['Transição urso ↔ caranguejo girando o corpo','','3 × 6'],['Quadrupedia em cima do meio-fio ou de uma tábua','','']]],
+['p-equilibrio','Equilíbrio',[['Ficar em 1 pé de olhos fechados','','30 s por pé'],['Andar numa linha, pé ante pé, para a frente e para trás','','10 m sem sair da linha'],['Andar numa tábua ou meio-fio baixo','','10 m sem descer'],['Em cima da tábua: agachar, levantar e virar 180°','','5 sem descer'],['Salto de precisão pequeno terminando na tábua','','']]],
+['p-vault','Vault (rota técnica)',[['Passar o obstáculo com mão e pé em cima dele (safety vault)','','8 de 10 limpas para cada lado'],['Passar de lado, uma perna depois da outra, trocando a mão de apoio (lazy vault)','','8 de 10 limpas para cada lado'],['Passar de lado com as pernas juntas e 1 mão (speed vault)','','8 de 10 limpas para cada lado'],['Passar de frente com as 2 mãos e as pernas entre os braços (kong vault), num obstáculo baixo','','']],'Obstáculo firme na altura do quadril ou abaixo (banco de praça, mureta). Comece chegando andando, sem correr.']];
+const TA=[['Tornozelo: joelho na parede (medir)','Distância em cm do dedão até a parede, direita e esquerda','Normal: 12,5 cm ou mais. Diferença acima de 2 cm entre os lados é real, não erro de medida'],['Ficar agachado no fundo por 30 s','O calcanhar fica no chão? A lombar arredonda? Dói o joelho?',''],['Quadril 90/90','Fica com o tronco reto sem as mãos? Troca de lado sem as mãos?',''],['Ombro: braços na parede','O polegar toca a parede sem a lombar descolar? E a distância em cm entre os dedos, com as mãos atrás das costas',''],['Punho: de quatro apoios','30 s com o ombro em cima do punho, dedos para a frente e depois para trás',''],['Equilíbrio em 1 pé','Segundos de olhos abertos e de olhos fechados, até 30','Olhos fechados: mais de 75% de quem tem 20–39 anos chega a 30 s'],['Core McGill','Segundos em cada um: prancha lateral direita e esquerda; flexores, com o tronco a 60° apoiado nos blocos; extensores, com o tronco para fora da beira da cama (só se a lombar estiver bem)','Bom: prancha lateral ÷ extensores abaixo de 0,75, e até 5% de diferença entre os lados'],['Aterrissagem de 30 cm, 3 vezes, filmando de frente','O joelho entra? O calcanhar bate? Faz barulho? Precisou dar passo?','Só se a dor no joelho estiver em 2/10 ou menos'],['Pulinho em 1 pé, 3 por perna','Segurou 3 s? O joelho desviou?','']];
+const TB=[['Flexão estrita + pike + dips','Repetições limpas de cada',''],['Barra pronada','Repetições + segundos pendurado + segundos parado no topo',''],['Elevação de joelhos + elevação de pernas, pendurado','Repetições e qual versão',''],['Búlgaro + pistol até a cadeira + ponte de glúteo em 1 perna','Repetições por perna + dor no joelho',''],['Roda abdominal ajoelhado','Repetições e até onde você chega',''],['Parada de mão','Segundos com o peito e com as costas para a parede, segundos livre, passos andando e dor no punho de 0 a 10',''],['Rolamento de ombro','Conseguiu? Sentiu o pescoço? Medo de 0 a 10?','']];
+const CARGA=[['Esforço','2–3 repetições sobrando','Nunca até a falha'],['Faixa','Difícil: 4–8 · fácil: 8–15 · isometria: 10–30 s',''],['Subir de nível','Todas as séries no topo da faixa, com 2 ou mais repetições sobrando, em 2 treinos seguidos e com dor até 2/10',''],['Descer de nível','A técnica quebra antes do mínimo da faixa, ou a dor passa de 3/10',''],['Descanso','2 min na força, 1 min no core e mobilidade',''],['Ritmo','Desça em 2–3 s em todos os exercícios','Como os halteres vão só até 10 kg, progrida com tempo, pausa, amplitude ou usando uma perna ou um braço só']];
+const DEL=[['Programado','Semanas 4 e 8','2 séries, 4 repetições sobrando, mesmo nível, saltos pela metade'],['Extra','Faça 1 semana leve na hora se tiver:','2 treinos seguidos com repetições caindo, 3 ou mais noites de sono ruim, dor que não some em 48 h, ou 1 semana sem vontade de treinar']];
+const STOP=[['Joelho','Dor acima de 3/10 ou piora no dia seguinte','Inchaço, falseio ou travamento','Inchaço por mais de 48 h, falseio repetido, piora por 2 semanas'],['Lombar','Dor acima de 3/10, ou não consegue manter a lombar neutra','Sensação de que vai travar, ou espasmo','Dor descendo para a perna, formigamento, fraqueza; alteração ao urinar é urgência'],['Punho e ombro','Dor acima de 2/10 apoiando','Pontada ou estalo com dor','Dor que dura mais de 1 semana mesmo voltando de nível'],['Coração','Palpitação diferente do seu normal: pare e sente-se','Tontura, falta de ar fora do comum','Dor no peito, desmaio ou palpitação que não passa: ligue 192']];
+
+
+const $=i=>document.getElementById(i);
+const esc=s=>String(s);
+let wk=0;
+const today=new Date();today.setHours(0,0,0,0);
+const diff=Math.floor((today-START)/864e5);
+let auto=diff<0?0:Math.min(8,Math.floor(diff/7)+1);
+wk=auto;
+const dow=['dom','seg','ter','qua','qui','sex','sab'][today.getDay()];
+const LV0={'p-barra':4,'p-pike':1,'p-flexao':3,'p-agachamento':2,'p-unilateral':2,'p-posterior':2,'p-roda':3,'p-lsit':1,'p-parada':2,'p-aterrissagem':1,'p-precisao':1,'p-rolamento':2,'p-quadrupedia':1,'p-equilibrio':1,'p-vault':1};
+let LV={...LV0};
+try{Object.assign(LV,JSON.parse(localStorage.getItem('treino-niveis')||'{}'))}catch(e){}
+const PM=Object.fromEntries(P.map(p=>[p[0],p]));
+const VID=[
+['rotação externa','v5bPOsQbq7g@15'],['ponta dos pés','VzIcGAgBiaM'],['cossack','tpczTeSkHz0@38'],['copenhagen','nhGK-DxiGBE@11'],['barra alta','HdYb6S26gKM'],['muscle-up negativo','zVlH3clfXKg'],['muscle-up','lbEl3yg4YWA'],['cat hang','lqBIQiAWFxo@24'],['safety vault','OZFnbIOmmIY@28'],['lazy vault','3bLX2VJZMgk@27'],['speed vault','ar-pYbemlXw@36'],['kong vault','jSADPOMxQHA'],
+['círculos com os punhos','yKvvmWuunM8@96'],['balançar de quatro','yKvvmWuunM8@20'],['flexão de punho','BFo3LdHfSfI@20'],['círculos com os braços','ndmSvkEdNQQ'],['flexão só de escápula','3TsOKiUDzw0'],['agachado no fundo','ShvTpCsgTiw'],['prancha lateral','Woz8RYQnbhU@555'],
+['flexão estrita','IODxDxX7oi4'],['dips','PNTB_BeqiMs'],['ponte de glúteo em 1 perna','VUl8R0kn6v4'],['elevação de joelhos','l7OroezzX9k'],['elevação de pernas','Pr1ieGZ5atk@40'],['panturrilha','3tc0lN_bW5o'],
+['escápula na barra','-ZIpSoTRsuE@38'],
+['pike push-up','srprqb9sKzg@52'],['pike com os pés','sb-96GaqSzs'],['parada na parede, descendo','zJk45nlxWOY'],['flexão de parada','zJk45nlxWOY'],
+['peito para a parede','nuuvRjGpNKA@8'],['costas para a parede','fHgSQTe73Eg'],['sair de lado','Gx3VEm6QDeA@30'],['andar de mãos','OdOCg-REBbg'],
+['cair de ~60 cm + rolamento','XVCMDIvyJLQ@173'],['rolamento depois de cair','XVCMDIvyJLQ@173'],['cair de','Er1wW-YMvNo'],
+['aterrissagem de 30 cm','Er1wW-YMvNo'],['aterrissar em 1 pé','3sGe3UiwrVY'],['pulinho em 1 pé','3sGe3UiwrVY'],['aterriss','2Jl6PHsJt4U@16'],['salto para a frente com 2 pés','2Jl6PHsJt4U@16'],
+['salto de precisão pequeno','LnT-LeopBsA@128'],['até uma linha','LnT-LeopBsA@128'],['alvo pequeno','LnT-LeopBsA@128'],['superfície estreita','LnT-LeopBsA@128'],
+['rolar para trás','uLe0IzxBHuI@39'],['saindo de joelhos','4LSJUsO4tnI'],['rolamento de ombro saindo de pé','Sm5wmd4qXV0@309'],['rolamento andando','RgPd29MlHpg@38'],
+['urso (bear','crItF2sSedU'],['urso para trás','crItF2sSedU'],['transição urso','MRjmNjTV01Y'],['caranguejo','vETGA5rhM6Y@8'],['quadrupedia em cima','yJFbDGvJ2oQ'],
+['curl-up','Woz8RYQnbhU@52'],['core mcgill','Woz8RYQnbhU@52'],['bird dog','Woz8RYQnbhU@739'],['gato-camelo','UScu7P0yua4'],
+['parede (medir)','kbzYML05Vac@6'],['joelho na parede','ElrpduJn92Y@7'],['punho','yKvvmWuunM8@20'],['deslizar os braços','Eaj_NG5_hIo@10'],['90/90','HUZimFZJZWU@6'],
+['flexão arqueiro','MxVbNel13Ek@21'],['pseudo-planche','VJd_q5w-VeY@44'],
+['goblet 1½','Rv5CH9bgsqA'],['goblet','gCESNsDsbqk'],['búlgaro','-4LVK1crLSw@27'],['pistol','6dV4hFahrpU@112'],
+['terra romeno','_DhDkij1vxY'],['nórdico','_e9vFU9-tkc@56'],
+['dead bug','GbSC02oU3To@10'],['hollow','uZqTUwq96iU@15'],['roda em pé','2zVNyi5Uk44@151'],['roda ajoelhado','2zVNyi5Uk44@104'],['roda abdominal ajoelhado','2zVNyi5Uk44@104'],
+['l-sit nos blocos com 1 perna','49pZak4cQ_0@32'],['l-sit nos blocos, pernas','NnT-GIxd3O4@15'],['trocar a pegada','lxlKk9IPv2I'],
+['parada de mão','nuuvRjGpNKA@8'],['rolamento de ombro','Sm5wmd4qXV0@309'],['pike','srprqb9sKzg@52'],['rolamento','Sm5wmd4qXV0@309'],['quadrupedia','crItF2sSedU']];
+const yt=n=>{const k=n.toLowerCase(),r=VID.find(v=>k.includes(v[0]));if(!r)return null;const[id,t]=r[1].split('@');return{u:'https://www.youtube.com/watch?v='+id+(t?'&t='+t+'s':''),t:'Ver execução no YouTube'+(t?' (abre no ponto certo)':'')}};
+const lk=(n,y)=>`<a class="yt" href="${y.u}" target="_blank" rel="noopener" title="${y.t}">▶ ${n}</a>`;
+const vn=n=>{const k=n.toLowerCase();if(n.includes(' + ')&&!VID.some(v=>v[0].includes('+')&&k.includes(v[0])))return n.split(' + ').map(p=>{const y=yt(p);return y?lk(p,y):p}).join(' + ');const y=yt(n);return y?lk(n,y):n};
+const AM=()=>`<div class="part am"><h3>Manhã · ao acordar · ~30 min, tudo ao ar livre</h3><p class="o">Siga esta ordem: caminhe, faça a mobilidade no chão (2 a 5), depois a de pé, na parede (6 e 7), e leia por último. São cerca de 30 min de luz natural. Tudo leve, sem carga com a lombar dobrada.</p><ol class="ex">${li(MANHA)}</ol></div>`;
+const li=a=>a.map(([n,d,o,l])=>{
+  const p=l&&PM[l];
+  if(p){const k=LV[l],lv=p[2][k-1];
+    const N=p[2].length;
+    return `<li><span class="n">${vn(lv[0])}</span><span class="d">${d.replace('{r}',lv[1]||'')}</span><span class="o"><a href="#${l}">${p[1]} · nível ${k} de ${N}</a>${o?' · '+o:''}</span><span class="up">${k<N?`<span><strong>Sobe para o nível ${k+1}</strong> quando fizer: ${lv[2]}${S[wk]==='2'&&/^3 ×/.test(lv[2])?' (nesta semana de 2 séries: as 2 séries no topo da faixa)':''}, em 2 treinos seguidos${lv[1]?', ainda com 2 repetições sobrando':''}, e com dor até 2/10.</span>`:`<span><strong>Último nível destas 8 semanas.</strong> Mantenha e melhore a qualidade.</span>`}<span class="btns">${k<N?`<button type="button" data-p="${l}" data-d="1">Consegui: subir nível</button>`:''}${k>1?`<button type="button" class="alt" data-p="${l}" data-d="-1">Pesado: descer</button>`:''}</span></span></li>`}
+  return `<li><span class="n">${l?`<a href="#${l}">${n}</a>`:vn(n)}</span><span class="d">${d}</span>${o?`<span class="o">${o}</span>`:''}</li>`}).join('');
+
+function render(){
+  $('weeks').innerHTML=S.map((_,i)=>`<button type="button" aria-pressed="${i===wk}" data-w="${i}">${i===0?'Testes 17–20/12':'S'+i}</button>`).join('');
+  $('wknote').textContent=NOTE[wk];
+  $('grid').innerHTML=DAYS.map(x=>{
+    let t=x.t,rest=x.rest;
+    if(wk===0){const o=W0[x.id];t=o?o[0]:'—';rest=!o||x.id==='dom'}
+    if(wk===8&&x.id==='seg')t='Teste A + leve';
+    if(wk===8&&x.id==='qua')t='Teste B';
+    if(wk===8&&x.id==='sab')t='5 km';
+    return `<a class="day${rest?' rest':''}${x.id===dow?' today':''}" href="#${x.id}"><b>${x.d}</b><span>${t}</span><small>manhã 30 min${x.id==='dom'?'':' · 18h treino'}</small></a>`}).join('');
+  $('dias').innerHTML=DAYS.map(x=>{
+    let body;
+    if(wk===0){const o=W0[x.id];
+      body=o?`<h2>${o[0]}</h2>${AM()}<p class="sub" style="margin-top:18px"><strong>18h:</strong> ${o[1]}</p>${x.id==='qui'||x.id==='sex'?`<p class="alert"><a href="#teste">Abrir a ficha do teste</a></p>`:''}${x.id==='sab'?li(DAYS[5].ex(1).slice(0,1)):''}`:`<h2>Sem treino</h2><p class="sub">O programa começa na segunda 21/12.</p>`;
+    } else {
+      const ex=x.ex(wk);
+      let warn='';
+      if(wk===8&&x.id==='seg')warn='<p class="alert">Semana 8: comece com o <a href="#teste">Teste A</a>. Depois faça só 2 séries leves do treino abaixo.</p>';
+      if(wk===8&&x.id==='qua')warn='<p class="alert">Semana 8: hoje é o <a href="#teste">Teste B</a> no lugar do treino.</p>';
+      if(wk===4)warn+='<p class="alert">Deload: deixe 4 repetições sobrando em cada série.</p>';
+      const hard=x.id==='ter'||x.id==='sab'?'Moderada · ritmo de conversa':x.id==='dom'?'Leve':INT[wk];
+      body=`<h2>${x.t}</h2>
+      ${AM()}
+      <div class="part pm"><h3>${x.id==='dom'?'Durante o dia':'Treino principal · começa entre 18h e 18h30 · ~60 min'}</h3><p class="o"><strong>Intensidade: ${hard}.</strong> ${x.sub}</p>${warn}<ol class="ex">${li(ex)}</ol></div>`;
+    }
+    return `<section class="dia band" id="${x.id}"><div class="wrap"><span class="tag">${x.d.toUpperCase()}${wk?' · S'+wk:''}</span>${body}<br><a class="back" href="#inicio">↑ voltar para a semana</a></div></section>`}).join('');
+  [...$('runtab').tBodies[0].rows].forEach((r,i)=>r.classList.toggle('cur',i===wk));
+}
+$('weeks').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;wk=+b.dataset.w;render()});
+$('runtab').tBodies[0].innerHTML=RUN.map((r,i)=>`<tr><td>${i===0?'Antes (teste)':'Semana '+i}</td><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
+$('aq').innerHTML=li(AQ);
+const drawP=()=>{$('pgrid').innerHTML=P.map(([id,t,lv,nt])=>`<div class="pcard" id="${id}"><h3>${t}</h3><div class="lvl">Seu nível: <strong>${LV[id]}</strong> <button type="button" data-p="${id}" data-d="-1" aria-label="Descer nível de ${t}">−</button><button type="button" data-p="${id}" data-d="1" aria-label="Subir nível de ${t}">+</button></div><ol>${lv.map((l,i)=>`<li class="${i+1===LV[id]?'me':''}"><b>${i+1}</b><span>${vn(l[0])}${l[1]?' · <strong>'+l[1]+'</strong>':''}</span><small>${l[2]?'Passa com: '+l[2]:'Último nível destas 8 semanas'}</small></li>`).join('')}</ol>${nt?`<p>${nt}</p>`:''}</div>`).join('')};
+drawP();
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(!b)return;const id=b.dataset.p,n=PM[id][2].length,y=scrollY;LV[id]=Math.max(1,Math.min(n,LV[id]+ +b.dataset.d));try{localStorage.setItem('treino-niveis',JSON.stringify(LV))}catch(err){}drawP();render();scrollTo(0,y);const t=$('toast');t.textContent=PM[id][1]+': agora nível '+LV[id]+' — '+PM[id][2][LV[id]-1][0];t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),3500)});
+$('testA').innerHTML=li(TA);$('testB').innerHTML=li(TB);
+$('carga').innerHTML=li(CARGA);$('deload').innerHTML=li(DEL);
+$('stop').innerHTML=STOP.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
+render();
+}
+</script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js')</script>
+</body>
+</html>
