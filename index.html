@@ -224,7 +224,7 @@ const DAYS=[
 ['Aquecimento','15 min','Com corda','aquecimento'],
 ['Aterrissagem (revisão)','6–8 contatos','Antes de qualquer salto de precisão','p-aterrissagem'],
 ['Precisão',(w===8?25:C[w])+' contatos no total do dia','Precisão antes de distância','p-precisao'],
-['Equilíbrio','8–10 min','','p-equilibrio'],
+['Equilíbrio','8–10 min','Descalço, se o chão deixar','p-equilibrio'],
 ['Quadrupedia + rolamento + levantar, em sequência','5–6 passagens','Sem parar entre um e outro'],
 ['Pendurado na barra: trocar a pegada e andar de lado pelas mãos','3–4 rodadas','Sem balanço brusco. O vídeo mostra a troca de pegada; andar de lado é ir passando uma mão por vez ao longo da barra'],
 ['Vault','4–6 rodadas da rota técnica','Rota técnica: o vault do seu nível + 2–3 movimentos que você já domina, um atrás do outro. Sem cronômetro. Dê nota de 0 a 10 para a qualidade e pare se cair abaixo de 7. Sem obstáculo, faça a rota sem o vault','p-vault'],
@@ -258,7 +258,7 @@ const AQ=[
 ['Escápula na barra + flexão só de escápula','8 + 8','Braços sempre esticados. Na barra: desce e sobe os ombros. Na flexão: junta e afasta as escápulas'],
 ['Ombro: rotação externa deitado de lado, com halter de 1–2 kg','10 por lado','Cotovelo colado na cintura e dobrado a 90°. Gire o antebraço para cima e desça devagar'],
 ['90/90 + agachado no fundo segurando um halter no peito','5 por lado + 30 s','Halter de 5–8 kg'],
-['Tornozelo: joelho na parede, vai e volta + panturrilha em 1 perna, devagar + ponta dos pés encostado na parede','10 + 10 por lado + 15','Joelho na parede: pé a um palmo, calcanhar sempre no chão. Panturrilha: sobe em 2 s, segura 1 s, desce em 3 s. Ponta dos pés: costas na parede e calcanhares a um palmo dela; levante a ponta dos pés e desça devagar'],
+['Tornozelo: joelho na parede, vai e volta + panturrilha em 1 perna, devagar + ponta dos pés encostado na parede','10 + 10 por lado + 15','Joelho na parede: pé a um palmo, calcanhar sempre no chão. Panturrilha: sobe em 2 s, segura 1 s, desce em 3 s. Ponta dos pés: costas na parede e calcanhares a um palmo dela; levante a ponta dos pés e desça devagar. Descalço, se o chão deixar'],
 ['Subir num degrau baixo e descer em 3 s','8 por lado','Joelho alinhado com o pé']];
 const MANHA=[
 ['Caminhar ao ar livre','5 min',''],
@@ -267,7 +267,7 @@ const MANHA=[
 ['90/90 trocando de lado','5 por lado','Sentado, as 2 pernas dobradas a 90°. Gire os joelhos de um lado para o outro, mãos no chão'],
 ['Punho: círculos com os punhos + balançar de quatro sobre as mãos','10 de cada',''],
 ['Ombro: círculos com os braços + deslizar os braços na parede','8 de cada','Círculos: de pé, braços esticados para os lados, círculos pequenos que vão crescendo. Parede: de frente, lateral das mãos e antebraços encostados, cotovelos a 90° na altura do ombro; deslize para cima até esticar e volte devagar'],
-['Tornozelo: joelho na parede, vai e volta + pé curto (encolher o arco do pé)','10 por lado + 5 × 5 s por pé','Joelho na parede: pé a um palmo da parede, calcanhar sempre no chão. Pé curto: descalço, puxe a base do dedão em direção ao calcanhar para levantar o arco, sem dobrar os dedos'],
+['Tornozelo: joelho na parede, vai e volta + pé curto (encolher o arco do pé) + dedos separados (só o dedão, depois só os outros 4)','10 por lado + 5 × 5 s por pé + 10 de cada por pé','Joelho na parede: pé a um palmo da parede, calcanhar sempre no chão. Pé curto: descalço, puxe a base do dedão em direção ao calcanhar para levantar o arco, sem dobrar os dedos. Dedos separados: descalço, levante só o dedão com os outros 4 no chão; depois aperte o dedão no chão e levante os outros 4'],
 ['Ler ao ar livre','15 min','']];
 const P=[
 ['p-barra','Barra',[['Pendurado na barra + escápula na barra (descer e subir os ombros)','20–30 s + 8','3 × 30 s e 3 × 10'],['Negativa: subir com ajuda e descer em 5 s','3–5','3 × 5 controladas'],['1–3 barras + 1 negativa no fim','3 × (2 + 2)','3 × 3 limpas'],['Barra pronada estrita','4–8','3 × 8'],['Barra com 2 s parado no topo, ou descendo em 4 s','5–8','3 × 8'],['Barra com halter entre os pés ou mochila com peso','4–8','3 × 8 com 5 kg'],['Barra alta: puxar até o peito encostar na barra','3–6','3 × 5'],['Muscle-up negativo: subir por cima da barra com um salto e descer devagar até pendurar','3–5','3 × 5 descendo em 5 s'],['Muscle-up','1–5','']],'Muscle-up (níveis 8 e 9) só numa barra com espaço em cima dela. Barra de porta não serve: faça na praça.'],
@@ -305,7 +305,7 @@ let LV={...LV0};
 try{Object.assign(LV,JSON.parse(localStorage.getItem('treino-niveis')||'{}'))}catch(e){}
 const PM=Object.fromEntries(P.map(p=>[p[0],p]));
 const VID=[
-['abrir o livro','rDviWORCWEw@32'],['pé curto','uGGEhmMOGPY@20'],['cotovelos no sofá','6ITkJVpqnCQ'],['pike sentado','t6CEU2TjPhY@10'],['palma para cima','DrfxlEDv-5c'],['palma para baixo','qh3mP6nNf9U@5'],
+['dedos separados','SbQ2RYxbppE'],['abrir o livro','rDviWORCWEw@32'],['pé curto','uGGEhmMOGPY@20'],['cotovelos no sofá','6ITkJVpqnCQ'],['pike sentado','t6CEU2TjPhY@10'],['palma para cima','DrfxlEDv-5c'],['palma para baixo','qh3mP6nNf9U@5'],
 ['rotação externa','v5bPOsQbq7g@15'],['ponta dos pés','VzIcGAgBiaM'],['cossack','tpczTeSkHz0@38'],['copenhagen','nhGK-DxiGBE@11'],['barra alta','HdYb6S26gKM'],['muscle-up negativo','zVlH3clfXKg'],['muscle-up','lbEl3yg4YWA'],['cat hang','lqBIQiAWFxo@24'],['safety vault','OZFnbIOmmIY@28'],['lazy vault','3bLX2VJZMgk@27'],['speed vault','ar-pYbemlXw@36'],['kong vault','jSADPOMxQHA'],
 ['círculos com os punhos','yKvvmWuunM8@96'],['balançar de quatro','yKvvmWuunM8@20'],['flexão de punho','BFo3LdHfSfI@20'],['círculos com os braços','ndmSvkEdNQQ'],['flexão só de escápula','3TsOKiUDzw0'],['agachado no fundo','ShvTpCsgTiw'],['prancha lateral','Woz8RYQnbhU@555'],
 ['flexão estrita','IODxDxX7oi4'],['dips','PNTB_BeqiMs'],['ponte de glúteo em 1 perna','VUl8R0kn6v4'],['elevação de joelhos','l7OroezzX9k'],['elevação de pernas','Pr1ieGZ5atk@40'],['panturrilha','3tc0lN_bW5o'],
