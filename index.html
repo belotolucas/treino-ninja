@@ -207,7 +207,7 @@ const DAYS=[
 ['Corrida',RUN[w][0],'Alterne sem parar: correndo e andando, sem sentar. Ritmo de conversa: dá para falar frases inteiras','corrida'],
 ['Volta à calma: andar devagar até a respiração voltar ao normal','5 min','Logo depois da corrida, antes da panturrilha e da mobilidade'],
 ['Panturrilha no degrau: sobe com as 2 pernas, desce devagar com 1','2 × 10 por lado','Desça em 3 s'],
-['90/90 + ficar agachado no fundo + agachamento lateral (cossack)','5 min','Mobilidade de quadril. Cossack: 5 lentos para cada lado'],
+['90/90 + ficar agachado no fundo + agachamento lateral (cossack) + dobrar o corpo sentado, pernas esticadas (pike sentado)','7 min','Mobilidade de quadril e da parte de trás da perna. Cossack: 5 lentos para cada lado. Pike sentado: 2 × 30 s, costas retas, dobrando pelo quadril'],
 ['Parada de mão','5 tentativas','Leve, só para praticar o seu nível','p-parada']]},
 {id:'qua',d:'Qua',t:'Força B + rolamento',sub:'Puxar e empurrar na horizontal, perna unilateral, posterior, rolamento e quadrupedia.',ex:w=>[
 ['Aquecimento','12 min','Sem corda','aquecimento'],
@@ -218,6 +218,7 @@ const DAYS=[
 ['Perna unilateral',S[w]+' séries × {r} por lado','','p-unilateral'],
 ['Posterior',S[w]+' séries × {r}','Mantenha a lombar neutra','p-posterior'],
 ['Andar carregando 1 halter numa mão só, como uma mala','3 × 20 m por lado','Tronco reto, sem inclinar para o lado'],
+['Punho com halter, antebraço apoiado na coxa: palma para cima + palma para baixo','2 × 12–15 de cada','Halter de 2–5 kg. Só o punho mexe; desça em 3 s. Dor acima de 2/10: tire peso'],
 ['Volta à calma: respirar devagar e alongar o que ficou tenso','5 min','']]},
 {id:'qui',d:'Qui',t:'Dia ninja',sub:'Precisão, equilíbrio, quadrupedia, rolamento e rota técnica. Se tiver uma praça com muro baixo ou meio-fio, rende mais lá.',ex:w=>[
 ['Aquecimento','15 min','Com corda','aquecimento'],
@@ -237,14 +238,15 @@ const DAYS=[
 ['Prancha de Copenhagen curta: de lado, joelho de cima apoiado no sofá','2 × 10–20 s por lado','Quadril alto e reto, a perna de baixo solta. Pare se doer a virilha ou o joelho'],
 ['Panturrilha em 1 perna, no degrau','2–3 × 10–15 por lado','Desça em 3 s'],
 ['L-sit ou elevação pendurado','2–3 séries × {r}','Use os blocos de ioga como paralelas','p-lsit'],
-['Mobilidade longa: agachado no fundo + 90/90 + agachamento lateral (cossack) + deslizar os braços na parede + punho','10 min','Os mesmos movimentos da manhã, com mais tempo em cada']]},
+['Punho com halter, antebraço apoiado na coxa: palma para cima + palma para baixo','2 × 12–15 de cada','Halter de 2–5 kg. Só o punho mexe; desça em 3 s. Dor acima de 2/10: tire peso'],
+['Mobilidade longa: agachado no fundo + 90/90 + agachamento lateral (cossack) + deslizar os braços na parede + cotovelos no sofá, afundando o peito + pike sentado + punho','12 min','Mais tempo em cada movimento do que de manhã. Cotovelos no sofá: ajoelhado, cotovelos na beira do sofá e mãos juntas atrás da cabeça; deixe o peito descer, 2 × 30 s. Pike sentado: 2 × 30 s, costas retas']]},
 {id:'sab',d:'Sáb',t:'Corrida',sub:'Run/walk no ritmo de conversa.',ex:w=>[
 ['Aquecimento','8–10 min','Caminhada rápida + os exercícios de tornozelo, joelho e quadril do aquecimento','aquecimento'],
 ['Corrida',RUN[w][1]||RUN[w][0],'Alterne sem parar: correndo e andando, sem sentar. Ritmo de conversa: dá para falar frases inteiras','corrida'],
 ...(w>=5&&w<8?[['Tiros curtos: acelerar aos poucos por ~20 m e voltar andando','4 tiros','A partir da semana 5. Depois da corrida, antes da volta à calma. Até ~80% da sua velocidade máxima, solto, sem forçar']]:[]),
 ['Volta à calma: andar devagar até a respiração voltar ao normal','5 min','Logo depois da corrida, antes da panturrilha e da mobilidade'],
 ['Panturrilha no degrau: sobe com as 2 pernas, desce devagar com 1','2 × 10 por lado','Desça em 3 s'],
-['90/90 + ficar agachado no fundo + agachamento lateral (cossack)','5 min','Mobilidade de quadril. Cossack: 5 lentos para cada lado']]},
+['90/90 + ficar agachado no fundo + agachamento lateral (cossack) + dobrar o corpo sentado, pernas esticadas (pike sentado)','7 min','Mobilidade de quadril e da parte de trás da perna. Cossack: 5 lentos para cada lado. Pike sentado: 2 × 30 s, costas retas, dobrando pelo quadril']]},
 {id:'dom',d:'Dom',t:'Descanso ativo',rest:1,sub:'Nada de saltos, nada de força.',ex:w=>[
 ['Caminhada, de preferência ao ar livre','30–45 min',''],
 ['Rotina da manhã, mais lenta','~30 min','Segure mais tempo cada posição. É o dia de soltar o corpo.']]}];
@@ -260,12 +262,12 @@ const AQ=[
 ['Subir num degrau baixo e descer em 3 s','8 por lado','Joelho alinhado com o pé']];
 const MANHA=[
 ['Caminhar ao ar livre','5 min',''],
-['Gato-camelo','6 lentos','De quatro: arredonde as costas para cima e depois afunde, só até onde for confortável'],
+['Gato-camelo + abrir o livro (deitado de lado, girar o meio das costas)','6 lentos + 5 por lado','Gato-camelo: de quatro, arredonde as costas para cima e depois afunde, só até onde for confortável. Abrir o livro: deitado de lado, joelhos dobrados à frente e braços esticados juntos; abra o braço de cima até o outro lado girando o meio das costas, com os joelhos parados, e volte'],
 ['Bird dog','4 × 8 s por lado','De quatro: estique um braço e a perna oposta e segure, sem girar o quadril'],
 ['90/90 trocando de lado','5 por lado','Sentado, as 2 pernas dobradas a 90°. Gire os joelhos de um lado para o outro, mãos no chão'],
 ['Punho: círculos com os punhos + balançar de quatro sobre as mãos','10 de cada',''],
 ['Ombro: círculos com os braços + deslizar os braços na parede','8 de cada','Círculos: de pé, braços esticados para os lados, círculos pequenos que vão crescendo. Parede: de frente, lateral das mãos e antebraços encostados, cotovelos a 90° na altura do ombro; deslize para cima até esticar e volte devagar'],
-['Tornozelo: joelho na parede, vai e volta','10 por lado','Pé a um palmo da parede, calcanhar sempre no chão'],
+['Tornozelo: joelho na parede, vai e volta + pé curto (encolher o arco do pé)','10 por lado + 5 × 5 s por pé','Joelho na parede: pé a um palmo da parede, calcanhar sempre no chão. Pé curto: descalço, puxe a base do dedão em direção ao calcanhar para levantar o arco, sem dobrar os dedos'],
 ['Ler ao ar livre','15 min','']];
 const P=[
 ['p-barra','Barra',[['Pendurado na barra + escápula na barra (descer e subir os ombros)','20–30 s + 8','3 × 30 s e 3 × 10'],['Negativa: subir com ajuda e descer em 5 s','3–5','3 × 5 controladas'],['1–3 barras + 1 negativa no fim','3 × (2 + 2)','3 × 3 limpas'],['Barra pronada estrita','4–8','3 × 8'],['Barra com 2 s parado no topo, ou descendo em 4 s','5–8','3 × 8'],['Barra com halter entre os pés ou mochila com peso','4–8','3 × 8 com 5 kg'],['Barra alta: puxar até o peito encostar na barra','3–6','3 × 5'],['Muscle-up negativo: subir por cima da barra com um salto e descer devagar até pendurar','3–5','3 × 5 descendo em 5 s'],['Muscle-up','1–5','']],'Muscle-up (níveis 8 e 9) só numa barra com espaço em cima dela. Barra de porta não serve: faça na praça.'],
@@ -303,6 +305,7 @@ let LV={...LV0};
 try{Object.assign(LV,JSON.parse(localStorage.getItem('treino-niveis')||'{}'))}catch(e){}
 const PM=Object.fromEntries(P.map(p=>[p[0],p]));
 const VID=[
+['abrir o livro','rDviWORCWEw@32'],['pé curto','uGGEhmMOGPY@20'],['cotovelos no sofá','6ITkJVpqnCQ'],['pike sentado','t6CEU2TjPhY@10'],['palma para cima','DrfxlEDv-5c'],['palma para baixo','qh3mP6nNf9U@5'],
 ['rotação externa','v5bPOsQbq7g@15'],['ponta dos pés','VzIcGAgBiaM'],['cossack','tpczTeSkHz0@38'],['copenhagen','nhGK-DxiGBE@11'],['barra alta','HdYb6S26gKM'],['muscle-up negativo','zVlH3clfXKg'],['muscle-up','lbEl3yg4YWA'],['cat hang','lqBIQiAWFxo@24'],['safety vault','OZFnbIOmmIY@28'],['lazy vault','3bLX2VJZMgk@27'],['speed vault','ar-pYbemlXw@36'],['kong vault','jSADPOMxQHA'],
 ['círculos com os punhos','yKvvmWuunM8@96'],['balançar de quatro','yKvvmWuunM8@20'],['flexão de punho','BFo3LdHfSfI@20'],['círculos com os braços','ndmSvkEdNQQ'],['flexão só de escápula','3TsOKiUDzw0'],['agachado no fundo','ShvTpCsgTiw'],['prancha lateral','Woz8RYQnbhU@555'],
 ['flexão estrita','IODxDxX7oi4'],['dips','PNTB_BeqiMs'],['ponte de glúteo em 1 perna','VUl8R0kn6v4'],['elevação de joelhos','l7OroezzX9k'],['elevação de pernas','Pr1ieGZ5atk@40'],['panturrilha','3tc0lN_bW5o'],
